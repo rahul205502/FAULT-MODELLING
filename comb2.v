@@ -1,7 +1,7 @@
 
 module comb2 (
     input a, b,
-    input [2:0] sel,
+    input [5:0] sel,
     output reg y
 );
 
@@ -10,43 +10,9 @@ wire y_t;
 assign y_t = a_t & b_t;
 
 always @(*) begin
-    case (sel)
-        3'b000: begin
-            a_t = a;
-            b_t = b;
-            y = y_t;
-        end
-        3'b001: begin
-            a_t = 1'b0;
-            b_t = b;
-            y = y_t;
-        end
-        3'b010: begin
-            a_t = 1'b1;
-            b_t = b;
-            y = y_t;
-        end
-        3'b011: begin
-            a_t = a;
-            b_t = 1'b0;
-            y = y_t;
-        end
-        3'b100: begin
-            a_t = a;
-            b_t = 1'b1;
-            y = y_t;
-        end
-        3'b101: begin
-            a_t = a;
-            b_t = b;
-            y = 1'b0;
-        end
-        3'b110: begin
-            a_t = a;
-            b_t = b;
-            y = 1'b1;
-        end        
-    endcase
+    a_t = (sel[0]) ? 1'b0 : ((sel[1]) ? 1'b1 : a);
+    b_t = (sel[2]) ? 1'b0 : ((sel[3]) ? 1'b1 : b);
+    y = (sel[4]) ? 1'b0 : ((sel[5]) ? 1'b1 : y_t);
 end
 
 endmodule
