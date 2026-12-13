@@ -1,7 +1,7 @@
 
 module tb_comb3;
 reg a, b, c;
-reg [3:0] sel;
+reg [7:0] sel;
 wire y;
 comb3 DUT (a, b, c, sel, y);
 integer i;
@@ -18,35 +18,35 @@ endtask
 
 initial begin
     $display("IDEAL CONDITION");
-    sel = 4'd0;
+    sel = 8'd0;
     for (i=0; i<8; i=i+1) begin 
         {a,b,c} = i; #10; 
         y_true[i] = y;
         $display("a=%0b, b=%0b, c=%0b, y=%0b", a, b, c, y); 
     end
     $display("A STUCK AT 0");
-    sel = 4'd1;
+    sel = 8'd1;
     test();
     $display("A STUCK AT 1");
-    sel = 4'd2;
+    sel = 8'd2;
     test();
     $display("B STUCK AT 0");
-    sel = 4'd3;
+    sel = 8'd4;
     test();
     $display("B STUCK AT 1");
-    sel = 4'd4;
+    sel = 8'd8;
     test();  
     $display("C STUCK AT 0");
-    sel = 4'd5;
+    sel = 8'd16;
     test();
     $display("C STUCK AT 1");
-    sel = 4'd6;
+    sel = 8'd32;
     test();
     $display("Y STUCK AT 0");
-    sel = 4'd9;
+    sel = 8'd64;
     test();
     $display("Y STUCK AT 1");
-    sel = 4'd10;
+    sel = 8'd128;
     test();
     $finish;
 end
