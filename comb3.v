@@ -1,69 +1,17 @@
 
 module comb3 (
     input a, b, c,
-    input [3:0] sel,
+    input [7:0] sel,
     output reg y
 );
 reg a_t, b_t, c_t;
 wire y_t = a_t&b_t | c_t;
 
 always @(*) begin
-    case (sel)
-        4'h0: begin
-            a_t = a;
-            b_t = b;
-            c_t = c;
-            y = y_t;
-        end
-        4'h1: begin
-            a_t = 1'b0;
-            b_t = b;
-            c_t = c;
-            y = y_t;
-        end
-        4'h2: begin
-            a_t = 1'b1;
-            b_t = b;
-            c_t = c;
-            y = y_t;
-        end            
-        4'h3: begin
-            a_t = a;
-            b_t = 1'b0;
-            c_t = c;
-            y = y_t;
-        end            
-        4'h4: begin
-            a_t = a;
-            b_t = 1'b1;
-            c_t = c;
-            y = y_t;
-        end        
-        4'h5: begin
-            a_t = a;
-            b_t = b;
-            c_t = 1'b0;
-            y = y_t;
-        end        
-        4'h6: begin
-            a_t = a;
-            b_t = b;
-            c_t = 1'b1;
-            y = y_t;
-        end        
-        4'h7: begin
-            a_t = a;
-            b_t = b;
-            c_t = c;
-            y = 1'b0;
-        end 
-        4'h8: begin
-            a_t = a;
-            b_t = b;
-            c_t = c;
-            y = 1'b1;
-        end          
-    endcase
+    a_t = (sel[0]) ? 1'b0 : ((sel[1]) ? 1'b1 : a);
+    b_t = (sel[2]) ? 1'b0 : ((sel[3]) ? 1'b1 : b);
+    c_t = (sel[4]) ? 1'b0 : ((sel[5]) ? 1'b1 : c);
+    y = (sel[6]) ? 1'b0 : ((sel[7]) ? 1'b1 : y_t);
 end
 
 endmodule     
